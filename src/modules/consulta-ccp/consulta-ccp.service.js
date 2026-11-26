@@ -3,6 +3,7 @@ import { getAxiosRetryDefaultConfig, getPromisesArray } from '../../utilities/ut
 import axios from 'axios'
 import axiosRetry from 'axios-retry'
 import { getAllJoinCCP, insertSentDuam, setLicensesSent, deleteSentDuam } from './consulta-ccp.respository.js'
+import CryptoJS from 'crypto-js'
 // import Cache from '../utilities/cache.js'
 
 const axiosInstance = axios.create({ 
@@ -15,7 +16,11 @@ const baseConfigs = {
     headers: { 
         "Content-Type" : "application/json", 
         "Cookie": null,
-        "X-Auth-Token": null
+        "X-Auth-Token": null,
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+        "x-client-id": "sig-frontend",
+        "x-request-signature": null,
+        "x-timestamp": null
     }
 }
 
@@ -66,51 +71,62 @@ async function getData(itemsList) {
 }
 
 async function getDataForCnpj(item) {
-    return new Promise(async (res) => {
-        if(item.status === 0) {
-            return res(null) ;
-        }
-        
-        item['no_ccp_number'] = !item.ccp_number;
-        item['failure'] = true;
-        item['duam_sent'] = item.duams ? item.duams : [];
-        item['debits'] = [];
-        item['cityCodes'] = [];
-        
-        if(item.no_ccp_number) {
-            item.failure = false;
-            return res(item);
-        }
-        
-        const urlCCP = "https://catalao.prodataweb.inf.br/sig/rest/servicoContribuinteController/pesquisarDebitos";
-        
-        const respCCP = 
-            await axiosInstance
-                .post(urlCCP, { "ccp" : Number(item.ccp_number) }, baseConfigs)
-                .catch((error) => false);
-
-        if(respCCP.data) {
-            item.debits = respCCP.data?.listaRetorno;
-            item.failure = false;
-        }
-        
-        const urlContributor = "https://catalao.prodataweb.inf.br/sig/rest/servicoContribuinteController/pesquisarContribuintes";
+    if(item.status === 0) {
+        return null;
+    }
     
-        const respContributor = 
-            await axiosInstance
-                .post(urlContributor, { "cnpj": item.cnpj }, baseConfigs)
-                .catch((error) => error);
+    item['no_ccp_number'] = !item.ccp_number;
+    item['failure'] = true;
+    item['duam_sent'] = item.duams ? item.duams : [];
+    item['debits'] = [];
+    item['cityCodes'] = [];
+    
+    if(item.no_ccp_number) {
+        item.failure = false;
+        return item;
+    }
+    
+    generateRequestSignature();
 
-        item.cityCodes = 
-            !respContributor.data ?
-                ["<ERRO>"] :
-                respContributor.data
-                    .filter(item => item.inscricao)
-                    .map(item => item.inscricao);
+    const respCCP = 
+        await axiosInstance
+            .post("https://catalao.prodataweb.inf.br/sig/rest/servicoContribuinteController/pesquisarDebitos",
+                 { "ccp" : Number(item.ccp_number) },
+                 baseConfigs)
+            .catch(() => false);
+
+    if(respCCP.data) {
+        item.debits = respCCP.data?.listaRetorno;
+        item.failure = false;
+    }
+    
+    const respContributor = 
+    await axiosInstance
+    .post("https://catalao.prodataweb.inf.br/sig/rest/servicoContribuinteController/pesquisarContribuintes", 
+        { 
+            "cpfCNPJ": item.cnpj,
+            "descricaoModuloAtual": "servicosonline" 
+        }, 
+        baseConfigs)
+        .catch(() => false);
         
-        res(item);
-    })
+    item.cityCodes = 
+        !respContributor.data ?
+            ["<ERRO>"] :
+            respContributor.data
+                .filter(item => item.inscricao)
+                .map(item => item.inscricao);
+    
+    return item;
+}
 
+function generateRequestSignature() {
+    const timestamp = Date.now().toString();
+
+    baseConfigs.headers["x-timestamp"] = timestamp;
+    baseConfigs.headers["x-request-signature"] = 
+        CryptoJS.HmacSHA256("sig-frontend" + "|" + timestamp, "request-prodata-hash-code")
+            .toString(CryptoJS.enc.Base64);;
 }
 
 async function getJWT() {
