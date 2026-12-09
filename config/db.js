@@ -2,11 +2,11 @@ import { Pool } from "pg";
 import { exec } from "node:child_process";
 
 const pool = new Pool({
-    user: process.env.POSTGRES_USER,
+    user: process.env.DB_USER,
     host: process.env.HOST,
-    database: process.env.DATABASE_NAME,
-    password: process.env.POSTGRES_PASS,
-    port: process.env.PORT,
+    database: process.env.DB_NAME,
+    password: process.env.DB_PASSWORD,
+    port: process.env.DB_PORT,
     max: 5,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 20000
