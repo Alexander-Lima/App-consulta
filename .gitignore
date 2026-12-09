@@ -13,3 +13,6 @@
 /service.js
 /.env
 /logs/*
+/python/api-simples-nacional/tmp
+/python/api-simples-nacional/browser_tmp
+/python/api-simples-nacional/.vscode

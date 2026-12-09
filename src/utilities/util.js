@@ -41,8 +41,8 @@ function getAxiosRetryDefaultConfig() {
 
 function standardJsonError(res, errorObject) {
     if(errorObject.code == "ECONNREFUSED") {
-        return res.status(400).json({ message: "Falha de conexão. O sistema tentará reiniciar " + 
-        "o banco de dados, tente novamente após alguns minutos." });
+        errorObject.message = "Falha de conexão. O sistema tentará reiniciar " + 
+        "o banco de dados, tente novamente após alguns minutos.";
     }
 
     return res.status(400).json({ error: errorObject?.message ? errorObject.message : "erro desconhecido" });
