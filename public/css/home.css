@@ -9,66 +9,72 @@ a:link, a:visited, a:hover, a:active {
   color: black;
 }
 
-.conteiner {
-    height: 100vh;
-    width: 100vw;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10%;
-    justify-content: center;
+body {
+  background-color: #F8FAFC;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
 }
+
+.conteiner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5%;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 50%;
+}
+
 
 .card {
-    border: 5px transparent;
-    background-color: rgba(195, 195, 195, 0.6);
-    height: 210px;
-    width: 210px;
-    text-align: center;
-    border-radius: 20%;
-    box-shadow: inset 0 0 1em rgba(0, 0, 0, 0.5);
-    cursor: pointer;
+  height: 35%;
+  width: 35%;
+  text-align: center;
+  border-radius: 10%;
+  cursor: pointer;
+  border: 2px solid #9E9E9E;
 }
 
+
 .card:hover {
-    background-color: rgba(195, 195, 195, 0.3);
-    box-shadow: inset 0 0 0.8em rgba(0, 0, 0, 1);
-    transition: 0.3s ease-in-out;
+  box-shadow: inset 0 0 1.5em rgba(0, 0, 0, .12);
+  transition: 0.3s ease-in-out;
 }
 
 img {
-    height: 90%;
-    width: 90%;
-    object-fit: fill;
+    height: 60%;
+    width: 50%;
     margin: 5% 5%;
 }
 
 #overlay {
-    position: absolute;
-    height: 100vh;
-    width: 100vw;
-    background-color: rgba(128, 128, 128, 0.5);
-    z-index: 1001;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 10px;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-    font-weight: bolder;
-    font-size: 1.4em;
-    text-align: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(128, 128, 128, 0.5);
+  z-index: 1001;
+  align-content: center;
+  justify-items: center;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  font-weight: bolder;
+  font-size: 1.4em;
+  text-align: center;
 }
 
 #overlay > div {
-    background-color: white;
-    padding: 0.5em 1em;
-    border: 2px solid black;
-    border-radius: 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5em;
+  background-color: white;
+  padding: 0.5em 1em;
+  border: 2px solid black;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  width: 35%;
 }
 
 .card-title {
@@ -124,4 +130,20 @@ img {
       transform: rotate(-360deg);
     }
   }  
+
+  .light-yellow {
+    background-color: #FEF3C7;
+  }
+
+  .light-red {
+    background-color: #FEE2E2;
+  }
+
+  .light-blue {
+    background-color: #DBEAFE;
+  }
+
+  .light-green {
+    background-color: #DCFCE7;
+  }
 

@@ -9,10 +9,10 @@ async function getTPI(dbItems) {
     return new Promise (async (res, rej) => {
         let cnpjDataArray = [];
         let resultArray = [];
-        const maxPromises = 10;
+        const MAX_PROMISES = 20;
 
         while(dbItems.length > 0) {
-            const promisesResult = await getPromisesArray(dbItems, getCnpjData, maxPromises);
+            const promisesResult = await getPromisesArray(dbItems, getCnpjData, MAX_PROMISES);
             cnpjDataArray.push(...promisesResult);
         }  
 
@@ -23,7 +23,7 @@ async function getTPI(dbItems) {
         cnpjDataArray = cnpjDataArray.filter(cnpj => cnpj);
 
         while(cnpjDataArray.length > 0) {
-            const promisesResult = await getPromisesArray(cnpjDataArray, getTpidata, maxPromises);
+            const promisesResult = await getPromisesArray(cnpjDataArray, getTpidata, MAX_PROMISES);
             resultArray.push(...promisesResult);
         } 
          

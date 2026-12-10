@@ -60,10 +60,10 @@ async function getCCP(ccpList) {
     
 async function getData(itemsList) {
     let results = [];
-    const maxPromises = 10;
+    const MAX_PROMISES = 20;
 
     while(itemsList.length > 0) {
-        const promisesResult = await getPromisesArray(itemsList, getDataForCnpj, maxPromises);
+        const promisesResult = await getPromisesArray(itemsList, getDataForCnpj, MAX_PROMISES);
         results.push(...promisesResult);
     }  
 

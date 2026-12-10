@@ -46,7 +46,7 @@ def openBrowserOnURL(SIMPLES_URL):
     time.sleep(10)
 
 def typeId(id: str):
-    coords = waitForElement(f'{BASE_DIR}/images/campo_cnpj.PNG', BROWSER_WINDOW_COORDS_TUPLE)
+    coords = waitForElement(f'{BASE_DIR}/images/caixa_cnpj.PNG', BROWSER_WINDOW_COORDS_TUPLE)
         
     clickToElement(coords)
     pyperclip.copy(id)

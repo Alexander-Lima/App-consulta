@@ -23,5 +23,5 @@ function toggleOverlay(show) {
         return;
     }
 
-    progressBarOverlay.style.display= show ? "flex" : "none";
+    progressBarOverlay.style.display= show ? "block" : "none";
 }
